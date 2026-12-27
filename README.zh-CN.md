@@ -39,39 +39,20 @@ IFC Viewer Pro 完全运行于浏览器端，通过独立 Web Worker 中的 `web
 
 ## 系统架构
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         React UI Layer (App.tsx)                        │
-│  ┌───────────┐  ┌──────────────┐  ┌───────────────┐  ┌───────────────┐  │
-│  │ Viewer3D  │  │  ModelTree   │  │ PropertyPanel │  │ Report / BCF  │  │
-│  │  Canvas   │  │ (Virtualized)│  │ & Measurement │  │    Panels     │  │
-│  └─────┬─────┘  └──────┬───────┘  └───────┬───────┘  └───────┬───────┘  │
-└────────┼───────────────┼──────────────────┼──────────────────┼──────────┘
-         │               └──────────────────┼──────────────────┘
-         ▼                                  ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│               IFCManager Facade (services/ifcManager.ts)                │
-│                      + EventBus (services/eventBus.ts)                  │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │ SceneService │  │ ModelService │  │ Interaction  │  │  Feature    │  │
-│  │  (Three.js)  │  │  (Visibility │  │   Service    │  │  Managers   │  │
-│  │              │  │   & Bounds)  │  │ (BVH Picking)│  │(Measure/Sec)│  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└───────────────────────────────────┬─────────────────────────────────────┘
-                                    │
-                                    ▼
-                     ┌─────────────────────────────┐
-                     │       LoadingService        │
-                     │ (IfcBatcher / GLTF / Draco) │
-                     └──────┬───────────────┬──────┘
-                            │               │
-                 postMessage│               │IndexedDB
-                            ▼               ▼
-             ┌───────────────────────┐  ┌───────────────────────┐
-             │     ifc.worker.ts     │  │     CacheManager      │
-             │   (web-ifc WASM in    │  │  (IFCViewerCache DB)  │
-             │      Web Worker)      │  │                       │
-             └───────────────────────┘  └───────────────────────┘
+```mermaid
+flowchart TB
+    UI["React 视口、结构树与面板"]
+    Manager["IFCManager 与事件总线"]
+    Load["LoadingService / IfcBatcher"]
+    Worker["Web Worker / web-ifc WASM"]
+    Cache["IndexedDB 缓存"]
+    Scene["Three.js 场景、拾取与工具"]
+    UI <--> Manager
+    Manager --> Load
+    Load <--> Worker
+    Load <--> Cache
+    Manager --> Scene
+    Scene --> UI
 ```
 
 ## 快速安装

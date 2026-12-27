@@ -39,39 +39,20 @@ The bundled 20.87 MB Wellness Center model shown in the running application. Ori
 
 ## Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                         React UI Layer (App.tsx)                        │
-│  ┌───────────┐  ┌──────────────┐  ┌───────────────┐  ┌───────────────┐  │
-│  │ Viewer3D  │  │  ModelTree   │  │ PropertyPanel │  │ Report / BCF  │  │
-│  │  Canvas   │  │ (Virtualized)│  │ & Measurement │  │    Panels     │  │
-│  └─────┬─────┘  └──────┬───────┘  └───────┬───────┘  └───────┬───────┘  │
-└────────┼───────────────┼──────────────────┼──────────────────┼──────────┘
-         │               └──────────────────┼──────────────────┘
-         ▼                                  ▼
-┌─────────────────────────────────────────────────────────────────────────┐
-│               IFCManager Facade (services/ifcManager.ts)                │
-│                      + EventBus (services/eventBus.ts)                  │
-│  ┌──────────────┐  ┌──────────────┐  ┌──────────────┐  ┌─────────────┐  │
-│  │ SceneService │  │ ModelService │  │ Interaction  │  │  Feature    │  │
-│  │  (Three.js)  │  │  (Visibility │  │   Service    │  │  Managers   │  │
-│  │              │  │   & Bounds)  │  │ (BVH Picking)│  │(Measure/Sec)│  │
-│  └──────────────┘  └──────────────┘  └──────────────┘  └─────────────┘  │
-└───────────────────────────────────┬─────────────────────────────────────┘
-                                    │
-                                    ▼
-                     ┌─────────────────────────────┐
-                     │       LoadingService        │
-                     │ (IfcBatcher / GLTF / Draco) │
-                     └──────┬───────────────┬──────┘
-                            │               │
-                 postMessage│               │IndexedDB
-                            ▼               ▼
-             ┌───────────────────────┐  ┌───────────────────────┐
-             │     ifc.worker.ts     │  │     CacheManager      │
-             │   (web-ifc WASM in    │  │  (IFCViewerCache DB)  │
-             │      Web Worker)      │  │                       │
-             └───────────────────────┘  └───────────────────────┘
+```mermaid
+flowchart TB
+    UI["React viewer, tree and panels"]
+    Manager["IFCManager and EventBus"]
+    Load["LoadingService / IfcBatcher"]
+    Worker["Web Worker / web-ifc WASM"]
+    Cache["IndexedDB cache"]
+    Scene["Three.js scene, picking and tools"]
+    UI <--> Manager
+    Manager --> Load
+    Load <--> Worker
+    Load <--> Cache
+    Manager --> Scene
+    Scene --> UI
 ```
 
 ## Quick Install
