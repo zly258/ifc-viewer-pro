@@ -1,6 +1,6 @@
 <h1 align="center">IFC Viewer Pro</h1>
 
-<p align="center">A browser-based 3D IFC model viewer built with React, Three.js, and WebAssembly for inspecting BIM geometry, properties, measurements, sections, and viewpoints.</p>
+<p align="center"><b>Open IFC models locally in your browser without installing BIM software: explore spatial structure, inspect properties, measure, section, report and manage BCF viewpoints.</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
@@ -11,6 +11,21 @@
 </p>
 
 IFC Viewer Pro runs entirely in the browser using `web-ifc` inside a dedicated Web Worker and Three.js with BVH-accelerated raycasting (`three-mesh-bvh`). Open local `.ifc` files via drag-and-drop or file picker to explore spatial hierarchies, inspect element property sets, take measurements, slice models with section planes, and save model-associated BCF viewpoints.
+
+<p align="center"><a href="./docs/images/social-preview-en.png"><img src="./docs/images/social-preview-en.png" width="820" alt="IFC Viewer Pro actual IFC model inspection"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/ifc-viewer-pro/">Open live demo</a> · <a href="./public/samples/">Download bundled IFC samples</a> · <a href="./docs/showcase/README.md">Test and reproduce</a></b></p>
+
+## Actual IFC models and inspection
+
+| Element search, selection and properties | Interactive X-axis section |
+|---|---|
+| [<img src="./docs/showcase/selected-beam-en.png" width="380" alt="Real beam selection and properties">](./docs/showcase/selected-beam-en.png) | [<img src="./docs/showcase/structure-section-en.png" width="380" alt="Real clipped structure">](./docs/showcase/structure-section-en.png) |
+| Search BEAM in the model tree and read Express ID, GlobalId, material, length and quantities. | Limit the X-axis range with the dual sliders to section actual geometry. |
+
+<p align="center"><a href="./docs/showcase/wellness-detail-en.png"><img src="./docs/showcase/wellness-detail-en.png" width="760" alt="Actual Wellness Center building and site view"></a></p>
+
+The bundled 20.87 MB Wellness Center model shown in the running application. Original property names and sample content are retained. All screenshots are from the actual software, not concept renders.
 
 ## Highlights
 

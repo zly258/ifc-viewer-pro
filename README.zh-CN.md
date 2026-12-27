@@ -1,6 +1,6 @@
 <h1 align="center">IFC Viewer Pro</h1>
 
-<p align="center">基于 React、Three.js 与 WebAssembly 的浏览器端 3D IFC 模型查看器，支持 BIM 几何浏览、属性检索、测量、剖切与视点批注。</p>
+<p align="center"><b>无需安装 BIM 软件，在浏览器本地打开 IFC：浏览空间与构件、查看属性、测量剖切、生成报表及管理 BCF 视点。</b></p>
 
 <p align="center">
   <a href="./README.md">English</a> | <a href="./README.zh-CN.md">简体中文</a>
@@ -11,6 +11,21 @@
 </p>
 
 IFC Viewer Pro 完全运行于浏览器端，通过独立 Web Worker 中的 `web-ifc` 解析 IFC 文件，并结合 Three.js 与 `three-mesh-bvh` 实现 BVH 加速拾取与渲染。支持通过拖放或文件选择加载本地 `.ifc` 模型，提供空间结构树浏览、构件属性查看、工程量报表、多模式测量、剖切分析以及按模型隔离存储的 BCF 视点批注。
+
+<p align="center"><a href="./docs/images/social-preview-zh.png"><img src="./docs/images/social-preview-zh.png" width="820" alt="IFC Viewer Pro 实际 IFC 模型浏览与属性查询"></a></p>
+
+<p align="center"><b><a href="https://zly258.github.io/ifc-viewer-pro/">打开在线演示</a> · <a href="./public/samples/">下载示例 IFC</a> · <a href="./docs/showcase/README.md">实测与复现</a></b></p>
+
+## 真实 IFC 模型与交互展示
+
+| 构件搜索、选取与属性 | X 轴交互剖切 |
+|---|---|
+| [<img src="./docs/showcase/selected-beam-zh.png" width="380" alt="选择梁并查看属性">](./docs/showcase/selected-beam-zh.png) | [<img src="./docs/showcase/structure-section-zh.png" width="380" alt="真实截断结构模型">](./docs/showcase/structure-section-zh.png) |
+| 通过模型树查找 BEAM，实际读取 Express ID、GlobalId、材质、长度与工程量。 | 使用双滑块限制 X 轴范围，剖切实际三维几何。 |
+
+<p align="center"><a href="./docs/showcase/wellness-detail-zh.png"><img src="./docs/showcase/wellness-detail-zh.png" width="760" alt="Wellness Center 建筑和场地实际浏览"></a></p>
+
+仓库自带 20.87 MB Wellness Center 建筑/场地模型实际运行截图。示例中的原始属性与名称保持不变。所有截图均来自真实软件，非效果图。
 
 ## 核心亮点
 
